@@ -18,7 +18,7 @@ No test suite is configured in this project.
 
 ## Architecture
 
-**SvelteKit 5 portfolio** deployed on Vercel, backed by **Contentful** as CMS. All content (profile, jobs, skills, projects, schools, hobbies, languages) is fetched from Contentful at request time via server-side load functions.
+**SvelteKit 3 (Svelte 5) portfolio** deployed on Vercel, backed by **Contentful** as CMS. All content (profile, jobs, skills, projects, schools, hobbies, languages) is fetched from Contentful at request time via server-side load functions.
 
 ### i18n / Routing
 
@@ -29,7 +29,7 @@ Routes are defined centrally in `src/lib/routing.ts` using the `RoutesEnum` enum
 ### Data Flow
 
 - `src/routes/+layout.server.ts` — root layout fetches `profile` and passes `lang` to all child routes
-- `src/lib/api/contentful-client.ts` — singleton Contentful client (requires `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` env vars)
+- `src/lib/api/contentful-client.ts` — `ContentfulClient.getClient(fetch)` builds a client per call around the request's `fetch` (requires `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` env vars)
 - `src/lib/api/*/webservice.ts` — per-domain fetch functions called from `+page.server.ts` load functions
 - All API responses are transformed through `src/lib/api/utils.ts` helpers
 
@@ -58,7 +58,8 @@ Server-side variables must be declared in `src/env.ts` (`defineEnvVars`) and imp
 | ------------------------- | --------------------------------------------------------------------------------------- |
 | `CONTENTFUL_SPACE_ID`     | Contentful client                                                                       |
 | `CONTENTFUL_ACCESS_TOKEN` | Contentful client                                                                       |
-| `MAIL_ACCESS_TOKEN`       | `api/mail.js` (auth header)                                                             |
+| `MAIL_ACCESS_TOKEN`       | `src/routes/[lang]/contact/+page.server.ts`, `api/mail.js` (auth header)                |
+| `MAIL_ENDPOINT`           | `src/lib/services/mail.service.ts` (defaults to `/api/mail`)                            |
 | `MAILJET_APIKEY_PUBLIC`   | `api/mail.js`                                                                           |
 | `MAILJET_APIKEY_PRIVATE`  | `api/mail.js`                                                                           |
 | `MAILJET_SENDER_EMAIL`    | `api/mail.js`                                                                           |
