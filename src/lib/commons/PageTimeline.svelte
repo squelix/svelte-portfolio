@@ -6,7 +6,6 @@
 		TimelineConnector,
 		TimelineContent,
 		TimelineItem,
-		TimelineOppositeContent,
 		TimelineSeparator
 	} from 'svelte-vertical-timeline';
 
@@ -33,10 +32,6 @@
 	<Timeline style="padding: 0; color: var(--secondary-1);">
 		{#each list as item, i (i)}
 			<TimelineItem>
-				<TimelineOppositeContent
-					slot="opposite-content"
-					style="flex: 0; margin-left: 0; margin-right: 0;"
-				/>
 				<TimelineSeparator style="color: var(--secondary-1);">
 					{#if itemSeparator}
 						{@render itemSeparator?.({ item })}
@@ -69,6 +64,11 @@
 		@include br.desktop {
 			overflow-y: auto;
 			padding: 1.0625rem 2.375rem;
+		}
+
+		// Placeholder rendered by TimelineItem when it has no opposite content
+		:global(.opposite-block) {
+			display: none;
 		}
 	}
 </style>

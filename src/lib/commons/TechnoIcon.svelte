@@ -12,13 +12,17 @@
 </script>
 
 <span
-	class="techno-icon"
-	class:techno-icon--red={color === 'red'}
-	class:techno-icon--blue={color === 'blue'}
-	class:techno-icon--orange={color === 'orange'}
-	class:techno-icon--pink={color === 'pink'}
-	class:techno-icon--green={color === 'green'}
-	class:techno-icon--dark-green={color === 'dark_green'}
+	class={[
+		'techno-icon',
+		{
+			'techno-icon--red': color === 'red',
+			'techno-icon--blue': color === 'blue',
+			'techno-icon--orange': color === 'orange',
+			'techno-icon--pink': color === 'pink',
+			'techno-icon--green': color === 'green',
+			'techno-icon--dark-green': color === 'dark_green'
+		}
+	]}
 >
 	<Icon data={icon} />
 </span>

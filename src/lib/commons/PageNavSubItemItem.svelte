@@ -22,11 +22,15 @@
 <li class="page-nav-sub-item-item">
 	{#if item.link}
 		<a
-			class="page-nav-sub-item-item__link"
-			class:page-nav-sub-item-item__link--active={isRouteActive(page.url.pathname, {
-				route: item.link,
-				lang: i18n.locale!
-			})}
+			class={[
+				'page-nav-sub-item-item__link',
+				{
+					'page-nav-sub-item-item__link--active': isRouteActive(page.url.pathname, {
+						route: item.link,
+						lang: i18n.locale!
+					})
+				}
+			]}
 			href={getRoute(i18n.locale!, item.link)}
 			aria-label={item.ariaLabel
 				? item.ariaLabel.params

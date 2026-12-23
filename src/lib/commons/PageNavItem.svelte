@@ -56,8 +56,10 @@
 			onkeydown={keydown}
 		>
 			<span
-				class="page-nav-item__button__icon"
-				class:page-nav-item__button__icon--expanded={$navItemOpened === item.id}
+				class={[
+					'page-nav-item__button__icon',
+					{ 'page-nav-item__button__icon--expanded': $navItemOpened === item.id }
+				]}
 			>
 				<Icon data={Chevron} width="100%" />
 			</span>

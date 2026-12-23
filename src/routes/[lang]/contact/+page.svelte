@@ -146,7 +146,7 @@
 		novalidate
 		toolname="sendContactMessage"
 		tooldescription={i18n.t('contact.webmcp.description')}
-		use:enhance={submitEnhancer}
+		{@attach enhance(submitEnhancer)}
 	>
 		<Input
 			label={`_${i18n.t('contact.form.name')}`}
@@ -181,7 +181,7 @@
 			toolparamdescription={i18n.t('contact.webmcp.params.message')}
 		/>
 
-		<div id="reCaptcha" class="reCaptcha" class:reCaptcha--disabled={sending}></div>
+		<div id="reCaptcha" class={['reCaptcha', { 'reCaptcha--disabled': sending }]}></div>
 
 		{#if !!errorMessage}
 			<p class="error">{errorMessage}</p>

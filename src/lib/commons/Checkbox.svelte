@@ -14,7 +14,7 @@
 	let { checked = $bindable(), children, ...rest }: Props = $props();
 </script>
 
-<label class:disabled={rest.disabled} class:checked>
+<label class={{ disabled: rest.disabled, checked }}>
 	<input type="checkbox" {...rest} bind:checked />
 	<span>
 		{#if checked}

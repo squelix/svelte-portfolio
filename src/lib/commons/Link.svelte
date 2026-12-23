@@ -14,9 +14,10 @@
 
 <a
 	{...rest}
-	class:primary={style === 'primary'}
-	class:default={style === 'default'}
-	class:ghost={style === 'ghost'}
+	class={[
+		rest.class,
+		{ primary: style === 'primary', default: style === 'default', ghost: style === 'ghost' }
+	]}
 	{href}
 >
 	{@render children?.()}
