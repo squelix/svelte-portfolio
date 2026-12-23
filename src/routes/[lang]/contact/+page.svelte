@@ -208,6 +208,9 @@
 
 		@include br.desktop {
 			width: 28rem;
+			max-height: 100%;
+			overflow-y: auto;
+			padding-bottom: 1.6875rem;
 		}
 	}
 
