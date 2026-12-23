@@ -19,7 +19,7 @@
 
 <li class="page-nav-filter-sub-item">
 	<Checkbox bind:checked onchange={() => updateSelectedFilter(item.id)}>
-		<span class="checkbox" class:checkbox--checked={checked}>
+		<span class={['checkbox', { 'checkbox--checked': checked }]}>
 			<span class="checkbox__icon">
 				<Icon data={technosIcons[item.id]} />
 			</span>

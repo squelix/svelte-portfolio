@@ -26,16 +26,20 @@
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
-<li class="item" class:item--last={last} class:item--before-last={beforeLast}>
+<li class={['item', { 'item--last': last, 'item--before-last': beforeLast }]}>
 	<a
-		class="item__link"
+		class={[
+			'item__link',
+			{
+				'item__link--selected': isBaseRouteActive(page.url.pathname, {
+					lang: i18n.locale!,
+					route: link
+				})
+			}
+		]}
 		href={`/${i18n.locale}${route ?? ''}`}
 		onclick={closeMenu}
 		onkeydown={keydown}
-		class:item__link--selected={isBaseRouteActive(page.url.pathname, {
-			lang: i18n.locale!,
-			route: link
-		})}
 	>
 		{label}
 	</a>

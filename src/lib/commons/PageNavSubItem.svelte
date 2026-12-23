@@ -53,8 +53,10 @@
 	{#if (item.items || []).length > 0}
 		<button
 			type="button"
-			class="btn-clean page-nav-sub-item__button"
-			class:page-nav-sub-item__button--expanded={$subNavItemOpened === item.id}
+			class={[
+				'btn-clean page-nav-sub-item__button',
+				{ 'page-nav-sub-item__button--expanded': $subNavItemOpened === item.id }
+			]}
 			aria-expanded={$subNavItemOpened === item.id}
 			onclick={selectItem}
 			onkeydown={keydown}
@@ -62,8 +64,10 @@
 			aria-hidden={ariaHidden}
 		>
 			<span
-				class="page-nav-sub-item__button__icon-chevron"
-				class:page-nav-sub-item__button__icon-chevron--expanded={$subNavItemOpened === item.id}
+				class={[
+					'page-nav-sub-item__button__icon-chevron',
+					{ 'page-nav-sub-item__button__icon-chevron--expanded': $subNavItemOpened === item.id }
+				]}
 			>
 				<Icon data={Chevron} width="100%" />
 			</span>
@@ -91,12 +95,16 @@
 		</ul>
 	{:else if item.link}
 		<a
-			class="page-nav-sub-item__link"
-			class:page-nav-sub-item__link--icon={!!item.icon}
-			class:page-nav-sub-item__link--active={isRouteActive(page.url.pathname, {
-				route: item.link,
-				lang: i18n.locale!
-			})}
+			class={[
+				'page-nav-sub-item__link',
+				{
+					'page-nav-sub-item__link--icon': !!item.icon,
+					'page-nav-sub-item__link--active': isRouteActive(page.url.pathname, {
+						route: item.link,
+						lang: i18n.locale!
+					})
+				}
+			]}
 			href={getRoute(i18n.locale!, item.link)}
 			aria-label={item.ariaLabel
 				? item.ariaLabel.params
@@ -124,8 +132,7 @@
 		</a>
 	{:else if item.href}
 		<a
-			class="page-nav-sub-item__link"
-			class:page-nav-sub-item__link--icon={!!item.icon}
+			class={['page-nav-sub-item__link', { 'page-nav-sub-item__link--icon': !!item.icon }]}
 			href={item.href}
 			aria-label={item.ariaLabel
 				? item.ariaLabel.params

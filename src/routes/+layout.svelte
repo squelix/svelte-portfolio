@@ -79,11 +79,15 @@
 <Header profile={data.profile} />
 
 <main
-	class="main"
-	class:main--home={isRouteActive(page.url.pathname, {
-		route: RoutesEnum.Home,
-		lang: i18n.locale!
-	})}
+	class={[
+		'main',
+		{
+			'main--home': isRouteActive(page.url.pathname, {
+				route: RoutesEnum.Home,
+				lang: i18n.locale!
+			})
+		}
+	]}
 >
 	{@render children?.()}
 </main>

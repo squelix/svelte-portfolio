@@ -39,7 +39,7 @@
 		<Icon data={open ? Cross : Burger} />
 	</button>
 
-	<ul class="nav__links" class:nav__links--visible={open}>
+	<ul class={['nav__links', { 'nav__links--visible': open }]}>
 		{#each mainRoutesKeys as routeKey, index (routeKey)}
 			<NavItem
 				label={i18n.t(`common.nav.${routeKey}`)}
