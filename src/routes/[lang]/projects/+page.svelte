@@ -99,9 +99,7 @@
 	<ProjectsList projects={data.projectsListFiltered} baseTrad="projects" />
 </LayoutPage>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	h2 {
 		margin: 2.375rem 0 0;
 		padding: 0 1.6875rem;
@@ -110,7 +108,7 @@
 			color: var(--secondary-1);
 		}
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			display: none;
 		}
 	}

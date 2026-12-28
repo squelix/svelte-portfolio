@@ -20,9 +20,7 @@
 	{/each}
 </ul>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.list {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
@@ -31,7 +29,7 @@
 		padding: 0 1.6875rem;
 		margin-top: 1.0625rem;
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			grid-template-columns: repeat(auto-fit, minmax(0, 23.1469rem));
 			padding: 1.0625rem 2.375rem 0;
 			justify-content: space-around;

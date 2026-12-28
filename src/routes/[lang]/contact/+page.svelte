@@ -193,11 +193,8 @@
 	</form>
 {/if}
 
-<style lang="scss">
+<style>
 	/* stylelint-disable no-duplicate-selectors */
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-
 	form {
 		height: fit-content;
 		display: grid;
@@ -206,7 +203,7 @@
 		gap: 1.125rem;
 		padding: 2.625rem 1.6875rem 0;
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			width: 28rem;
 			max-height: 100%;
 			overflow-y: auto;
@@ -214,12 +211,10 @@
 		}
 	}
 
-	.reCaptcha {
-		&--disabled {
-			opacity: 0.3;
-			pointer-events: none;
-			cursor: default;
-		}
+	.reCaptcha--disabled {
+		opacity: 0.3;
+		pointer-events: none;
+		cursor: default;
 	}
 
 	.error {
@@ -231,33 +226,27 @@
 		margin-top: 2.625rem;
 		text-align: center;
 
-		&__thank-you {
-			@include font.fontWeight(450);
-
-			& {
-				font-style: normal;
-				font-size: 1.5rem;
-				line-height: 1.2917;
-				margin-bottom: 0.8125rem;
-			}
-		}
-
-		&__message {
-			@include font.fontWeight(450);
-
-			& {
-				font-style: normal;
-				font-size: 1.125rem;
-				line-height: 1.3333;
-				color: var(--secondary-1);
-				margin-bottom: 1.3125rem;
-			}
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			margin: 2.625rem 1.6875rem 0;
 			padding: 0;
 			max-width: 23.875rem;
 		}
+	}
+
+	.confirm__thank-you {
+		font-variation-settings: 'wght' 450;
+		font-style: normal;
+		font-size: 1.5rem;
+		line-height: 1.2917;
+		margin-bottom: 0.8125rem;
+	}
+
+	.confirm__message {
+		font-variation-settings: 'wght' 450;
+		font-style: normal;
+		font-size: 1.125rem;
+		line-height: 1.3333;
+		color: var(--secondary-1);
+		margin-bottom: 1.3125rem;
 	}
 </style>

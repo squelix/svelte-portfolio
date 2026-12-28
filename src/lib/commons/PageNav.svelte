@@ -12,17 +12,9 @@
 </script>
 
 <nav class="page-nav" aria-label={ariaLabel}>
-	<ul>
+	<ul class="page-nav__list">
 		{#each items as item (item.id)}
 			<PageNavItem {item} />
 		{/each}
 	</ul>
 </nav>
-
-<style lang="scss">
-	@use '$styles/lib/mixins/page-nav' as nav;
-
-	.page-nav {
-		@include nav.page-nav;
-	}
-</style>

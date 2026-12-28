@@ -54,19 +54,17 @@
 	</Timeline>
 </section>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.content {
 		grid-column: 2 / 4;
 		padding: 1.0625rem;
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			overflow-y: auto;
 			padding: 1.0625rem 2.375rem;
 		}
 
-		// Placeholder rendered by TimelineItem when it has no opposite content
+		/* Placeholder rendered by TimelineItem when it has no opposite content */
 		:global(.opposite-block) {
 			display: none;
 		}

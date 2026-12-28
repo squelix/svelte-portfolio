@@ -35,11 +35,11 @@
 
 <header>
 	{#if last}
-		<p class="date">{dayjs(item?.startDate).locale(i18n.locale!).format('MMMM YYYY')}</p>
+		<p class="timeline-date">{dayjs(item?.startDate).locale(i18n.locale!).format('MMMM YYYY')}</p>
 	{:else if item?.endDate}
-		<p class="date">{dayjs(item?.endDate).locale(i18n.locale!).format('MMMM YYYY')}</p>
+		<p class="timeline-date">{dayjs(item?.endDate).locale(i18n.locale!).format('MMMM YYYY')}</p>
 	{:else}
-		<p class="date">{i18n.t('experiences.todayText')}</p>
+		<p class="timeline-date">{i18n.t('experiences.todayText')}</p>
 	{/if}
 
 	{#if !last}
@@ -108,29 +108,10 @@
 	{/if}
 {/if}
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-	@use '$styles/lib/mixins/link' as link;
-
-	.date {
-		@include font.fontWeight(450);
-
-		@include br.mobile {
-			@include link.linkSelected(var(--secondary-4), 0, var(--secondary-4));
-
-			& {
-				display: inline-block;
-			}
-		}
-	}
-
+<style>
 	.title {
-		@include font.fontWeight(450);
-
-		& {
-			margin-top: 0.5rem;
-		}
+		font-variation-settings: 'wght' 450;
+		margin-top: 0.5rem;
 	}
 
 	.list {
@@ -148,7 +129,7 @@
 	}
 
 	.skill-category {
-		@include font.fontWeight(500);
+		font-variation-settings: 'wght' 500;
 	}
 
 	.picture {

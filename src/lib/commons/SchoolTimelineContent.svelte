@@ -16,7 +16,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <header>
-	<p class="date">
+	<p class="timeline-date">
 		{item?.startYear} - {item?.endYear}
 	</p>
 	{#if item.picture}
@@ -50,33 +50,14 @@
 	<p>{item.address.toUpperCase()}</p>
 </header>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-	@use '$styles/lib/mixins/link' as link;
-
-	.date {
-		@include font.fontWeight(450);
-
-		@include br.mobile {
-			@include link.linkSelected(var(--secondary-4), 0, var(--secondary-4));
-
-			& {
-				display: inline-block;
-			}
-		}
-	}
-
+<style>
 	.picture {
 		margin-top: 0.5rem;
 	}
 
 	.title {
-		@include font.fontWeight(450);
-
-		& {
-			margin-top: 0.5rem;
-		}
+		font-variation-settings: 'wght' 450;
+		margin-top: 0.5rem;
 	}
 
 	.picture :global(.picture__img) {

@@ -55,23 +55,21 @@
 	{/if}
 </div>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.legals {
 		padding: 1.0625rem;
 
-		&__title {
-			font-size: 2.25rem;
-			font-weight: bold;
-			margin-bottom: 2rem;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			padding: 2rem 1.6875rem 4rem;
 			grid-column: 1 / span 2;
 			overflow-y: scroll;
 			height: calc(100vh - (var(--desktop-main-padding) * 2) - var(--nav-height));
 		}
+	}
+
+	.legals__title {
+		font-size: 2.25rem;
+		font-weight: bold;
+		margin-bottom: 2rem;
 	}
 </style>

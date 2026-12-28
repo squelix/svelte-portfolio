@@ -35,20 +35,15 @@
 	{@render children?.()}
 </LayoutPage>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	.title {
-		@include font.fontWeight(450);
+		font-variation-settings: 'wght' 450;
+		padding: 2.375rem 1.6875rem 0;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
 
-		& {
-			padding: 2.375rem 1.6875rem 0;
-			font-size: 1rem;
-			line-height: 1.4;
-		}
-
-		&--gray {
-			color: var(--secondary-1);
-		}
+	.title--gray {
+		color: var(--secondary-1);
 	}
 </style>

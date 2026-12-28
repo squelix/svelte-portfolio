@@ -59,10 +59,7 @@
 	</div>
 </li>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/font' as font;
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	li {
 		display: flex;
 		flex-flow: column wrap;
@@ -75,28 +72,25 @@
 		line-height: 1.3125;
 		color: #5565e8;
 		margin-bottom: 0.9375rem;
+	}
 
-		&--desktop {
+	.title--desktop {
+		display: none;
+	}
+
+	.title--project {
+		font-variation-settings: 'wght' 450;
+		display: block;
+		color: var(--secondary-1);
+	}
+
+	@media (width >= 1181px) {
+		.title--desktop {
+			display: block;
+		}
+
+		.title--mobile {
 			display: none;
-		}
-
-		&--project {
-			@include font.fontWeight(450);
-
-			& {
-				display: block;
-				color: var(--secondary-1);
-			}
-		}
-
-		@include br.desktop {
-			&--desktop {
-				display: block;
-			}
-
-			&--mobile {
-				display: none;
-			}
 		}
 	}
 
@@ -109,27 +103,24 @@
 		border-radius: 15px;
 		overflow: hidden;
 		position: relative;
+	}
 
-		&__bottom {
-			display: flex;
-			flex-flow: column wrap;
-			justify-content: space-between;
-			flex: 1;
-			padding: 1.8125rem 1.9375rem 2rem;
-		}
+	.card__bottom {
+		display: flex;
+		flex-flow: column wrap;
+		justify-content: space-between;
+		flex: 1;
+		padding: 1.8125rem 1.9375rem 2rem;
+	}
 
-		&__description {
-			@include font.fontWeight(450);
-
-			& {
-				flex: 1;
-				font-size: 1rem;
-				line-height: 1.3;
-				font-style: normal;
-				margin-bottom: 1.4375rem;
-				color: var(--secondary-1);
-			}
-		}
+	.card__description {
+		font-variation-settings: 'wght' 450;
+		flex: 1;
+		font-size: 1rem;
+		line-height: 1.3;
+		font-style: normal;
+		margin-bottom: 1.4375rem;
+		color: var(--secondary-1);
 	}
 
 	.card :global(.card__img) {

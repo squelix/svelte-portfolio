@@ -80,16 +80,9 @@
 	</div>
 </div>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/font' as font;
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.page {
-		&__right {
-			display: none;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			display: grid;
 			align-items: center;
 			gap: 4.6875rem;
@@ -97,17 +90,23 @@
 			grid-template-rows: minmax(0, 1fr);
 			height: stretch;
 			padding: 0 2rem;
+		}
+	}
 
-			&__left {
-				justify-self: end;
-			}
+	.page__right {
+		display: none;
+	}
 
-			&__right {
-				display: block;
+	@media (width >= 1181px) {
+		.page__left {
+			justify-self: end;
+		}
 
-				@media (width <= 1299px) {
-					width: fit-content;
-				}
+		.page__right {
+			display: block;
+
+			@media (width <= 1299px) {
+				width: fit-content;
 			}
 		}
 	}
@@ -118,113 +117,94 @@
 		padding: 0 1.6875rem;
 		margin: 5rem 0;
 
-		&__first {
-			@include font.fontWeight(400);
-
-			& {
-				font-size: 1.125rem;
-				line-height: 1.3333;
-				color: var(--grey);
-				margin-bottom: 0.625rem;
-			}
-		}
-
-		&__name {
-			@include font.fontWeight(400);
-
-			& {
-				font-size: 3.625rem;
-				line-height: 1;
-				color: var(--grey);
-				text-shadow: 0 4px 4px rgb(0 0 0 / 25%);
-				margin-bottom: 0.3125rem;
-			}
-		}
-
-		&__job {
-			@include font.fontWeight(400);
-
-			& {
-				font-size: 1.25rem;
-				line-height: 1.3;
-				color: var(--accent-2);
-				margin-top: 0.3125rem;
-			}
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			padding-right: 0;
 			margin-top: 0;
 			margin-bottom: 5.0625rem;
+		}
+	}
 
-			&__first {
-				@include font.fontWeight(450);
+	.title__first {
+		font-variation-settings: 'wght' 400;
+		font-size: 1.125rem;
+		line-height: 1.3333;
+		color: var(--grey);
+		margin-bottom: 0.625rem;
+	}
 
-				& {
-					font-size: 1.125rem;
-					line-height: 1.3333;
-				}
-			}
+	.title__name {
+		font-variation-settings: 'wght' 400;
+		font-size: 3.625rem;
+		line-height: 1;
+		color: var(--grey);
+		text-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+		margin-bottom: 0.3125rem;
+	}
 
-			&__name {
-				line-height: 1.3065;
-				font-size: 3.875rem;
-			}
+	.title__job {
+		font-variation-settings: 'wght' 400;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		color: var(--accent-2);
+		margin-top: 0.3125rem;
+	}
 
-			&__job {
-				@include font.fontWeight(450);
+	@media (width >= 1181px) {
+		.title__first {
+			font-variation-settings: 'wght' 450;
+			font-size: 1.125rem;
+			line-height: 1.3333;
+		}
 
-				& {
-					color: var(--secondary-3);
-					font-size: 2rem;
-					line-height: 1.3125;
-				}
-			}
+		.title__name {
+			line-height: 1.3065;
+			font-size: 3.875rem;
+		}
+
+		.title__job {
+			font-variation-settings: 'wght' 450;
+			color: var(--secondary-3);
+			font-size: 2rem;
+			line-height: 1.3125;
 		}
 	}
 
 	.github-text {
-		@include font.fontWeight(450);
+		font-variation-settings: 'wght' 450;
+		padding: 0 1.6875rem;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--secondary-1);
+		margin-bottom: 1rem;
 
-		& {
-			padding: 0 1.6875rem;
-			font-size: 0.875rem;
-			line-height: 1.4;
-			color: var(--secondary-1);
-			margin-bottom: 1rem;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			padding-right: 0;
 		}
 	}
 
 	.github-link {
-		@include font.fontWeight(500);
+		font-variation-settings: 'wght' 500;
+		padding: 0 1.6875rem;
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--secondary-4);
+		word-break: break-all;
 
-		& {
-			padding: 0 1.6875rem;
-			font-size: 0.875rem;
-			line-height: 1.4;
-			color: var(--secondary-4);
-			word-break: break-all;
-		}
-
-		&__const {
-			color: var(--secondary-3);
-		}
-
-		&__var {
-			color: var(--gradient-2);
-		}
-
-		&__link {
-			color: var(--accent-3);
-			text-decoration: underline;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			padding-right: 0;
 		}
+	}
+
+	.github-link__const {
+		color: var(--secondary-3);
+	}
+
+	.github-link__var {
+		color: var(--gradient-2);
+	}
+
+	.github-link__link {
+		color: var(--accent-3);
+		text-decoration: underline;
 	}
 </style>

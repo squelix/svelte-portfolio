@@ -16,10 +16,7 @@
 	<Nav />
 </header>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	.header {
 		position: relative;
 		background-color: var(--primary-2);
@@ -34,19 +31,16 @@
 		height: var(--nav-height);
 		color: var(--secondary-1);
 
-		&__name {
-			@include font.fontWeight(400);
-
-			& {
-				font-size: 1rem;
-				line-height: 1.3125;
-			}
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			display: grid;
 			grid-template-columns: minmax(0, 288px) minmax(0, 1fr);
 			padding: 0 0 0 1.375rem;
 		}
+	}
+
+	.header__name {
+		font-variation-settings: 'wght' 400;
+		font-size: 1rem;
+		line-height: 1.3125;
 	}
 </style>

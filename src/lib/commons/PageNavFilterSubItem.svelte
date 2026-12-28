@@ -35,37 +35,31 @@
 	</Checkbox>
 </li>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	.checkbox {
 		font-weight: normal;
 		font-size: 1rem;
 		line-height: 1.3125;
+	}
 
-		&__text {
-			transition: color var(--transition-duration) var(--transition-easing);
-			color: var(--secondary-1);
-		}
+	.checkbox__text {
+		transition: color var(--transition-duration) var(--transition-easing);
+		color: var(--secondary-1);
+	}
 
-		&__icon {
-			transition:
-				color var(--transition-duration) var(--transition-easing),
-				opacity var(--transition-duration) var(--transition-easing);
-			color: var(--secondary-1);
-			opacity: 0.4;
-		}
+	.checkbox__icon {
+		transition:
+			color var(--transition-duration) var(--transition-easing),
+			opacity var(--transition-duration) var(--transition-easing);
+		color: var(--secondary-1);
+		opacity: 0.4;
+	}
 
-		&--checked {
-			.checkbox {
-				&__text {
-					color: var(--secondary-4);
-				}
+	.checkbox--checked .checkbox__text {
+		color: var(--secondary-4);
+	}
 
-				&__icon {
-					opacity: 1;
-				}
-			}
-		}
+	.checkbox--checked .checkbox__icon {
+		opacity: 1;
 	}
 </style>

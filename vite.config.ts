@@ -1,13 +1,8 @@
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
 import type { UserConfig } from 'vite';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const isDev = process.env.NODE_ENV === 'development';
 
@@ -60,12 +55,6 @@ const config: UserConfig = {
 		// Its "import" entry is an ESM `.js` file in a package without `"type": "module"`, so Node
 		// loads it as CommonJS on Vercel and the named import fails (500 on SSR). Bundle it instead.
 		noExternal: ['@contentful/rich-text-html-renderer']
-	},
-	resolve: {
-		// Sass `@use` can't resolve `#` subpath imports, so styles keep a Vite alias
-		alias: {
-			$styles: path.join(__dirname, './src/styles')
-		}
 	},
 	envPrefix: ['PUBLIC', 'VERCEL']
 };

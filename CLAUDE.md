@@ -19,7 +19,7 @@ No test suite is configured in this project. CI (`.github/workflows/main.yml`) r
 ## Dependencies
 
 - Never install with `--force` or `--legacy-peer-deps`: a peer conflict must fail, locally and in CI.
-- `typescript` stays on 6.x (`typescript-eslint` and `svelte-preprocess` reject 7) and `sass` on 1.x (`vite` and `svelte-preprocess` reject 2). Check their peer ranges before bumping.
+- `typescript` stays on 6.x (`typescript-eslint` rejects 7). Check its peer range before bumping.
 - `overrides` in `package.json` are pinned, so `npm update` never moves them: review them on each dependency update. `tar` (under `@mapbox/node-pre-gyp`) and `domutils` (under `htmlparser2`) fix vulnerabilities; drop them once the parent packages accept the fixed majors.
 
 ## Architecture
@@ -45,7 +45,15 @@ Server code runs concurrent requests in the same module instance, and ISR caches
 
 ### Import Aliases
 
-TS/Svelte imports use Node subpath imports declared in `package.json` `imports`: `#lib/*`, `#models/*`, `#stores/*`, `#icons/*` and `#translations`. Add the `.js` extension for TS modules (`#models/langs.enum.js`). SCSS uses `$styles/...`, a Vite `resolve.alias` in `vite.config.ts` (Sass can't resolve `#` imports).
+TS/Svelte imports use Node subpath imports declared in `package.json` `imports`: `#lib/*`, `#models/*`, `#stores/*`, `#icons/*` and `#translations`. Add the `.js` extension for TS modules (`#models/langs.enum.js`).
+
+### Styles
+
+Native CSS only, no preprocessor. Component styles are scoped in `<style>`; `src/styles/app.css` imports the tokens (`variables.css`), the reset and the classes shared by several components (`field-*`, `page-nav*`, `timeline-date`, `underline-link*`).
+
+- Native nesting can't build class names: write `.block__element` in full, never `&__element`. Nest only pseudo-classes, attributes, descendants and at-rules.
+- Desktop starts at `@media (width >= 1181px)`, mobile ends at `@media (width <= 1180px)`. Custom properties don't work in media queries, so repeat the value.
+- Font weights go through `font-variation-settings: 'wght' <n>` (variable Fira Code).
 
 ### Key Directories
 
