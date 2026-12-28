@@ -29,7 +29,7 @@
 	.content {
 		color: var(--secondary-1);
 		padding: 1.0625rem;
-		grid-column: 2/4;
+		grid-column: 2 / 4;
 
 		&__text {
 			&--mobile {

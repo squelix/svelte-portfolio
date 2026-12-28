@@ -58,7 +58,7 @@
 	@use '$styles/lib/mixins/breakpoints' as br;
 
 	.content {
-		grid-column: 2/4;
+		grid-column: 2 / 4;
 		padding: 1.0625rem;
 
 		@include br.desktop {
