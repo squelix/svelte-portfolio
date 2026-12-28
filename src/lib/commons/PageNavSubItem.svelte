@@ -231,6 +231,10 @@
 		color: var(--color-folder-1);
 	}
 
+	.page-nav-sub-item__button__icon-folder--2 {
+		color: var(--color-folder-2);
+	}
+
 	.page-nav-sub-item__button__text {
 		margin-left: 0.5625rem;
 	}
