@@ -15,7 +15,7 @@
 
 	.page-content {
 		grid-row: 2;
-		grid-column: 2/4;
+		grid-column: 2 / 4;
 
 		@include br.desktop {
 			overflow: auto;

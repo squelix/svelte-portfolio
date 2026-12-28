@@ -202,7 +202,7 @@
 		height: fit-content;
 		display: grid;
 		grid-column: 2;
-		grid-row: 2/3;
+		grid-row: 2 / 3;
 		gap: 1.125rem;
 		padding: 2.625rem 1.6875rem 0;
 
