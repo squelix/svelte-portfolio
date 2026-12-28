@@ -14,11 +14,17 @@ npm run check        # TypeScript + svelte-check
 npm run check:watch  # Watch mode for type checking
 ```
 
-No test suite is configured in this project.
+No test suite is configured in this project. CI (`.github/workflows/main.yml`) runs the four linters, then the build, on every PR to `main`. Publishing a GitHub release deploys to production (`releases.yml`).
+
+## Dependencies
+
+- Never install with `--force` or `--legacy-peer-deps`: a peer conflict must fail, locally and in CI.
+- `typescript` stays on 6.x (`typescript-eslint` and `svelte-preprocess` reject 7) and `sass` on 1.x (`vite` and `svelte-preprocess` reject 2). Check their peer ranges before bumping.
+- `overrides` in `package.json` are pinned, so `npm update` never moves them: review them on each dependency update. `tar` (under `@mapbox/node-pre-gyp`) and `domutils` (under `htmlparser2`) fix vulnerabilities; drop them once the parent packages accept the fixed majors.
 
 ## Architecture
 
-**SvelteKit 3 (Svelte 5) portfolio** deployed on Vercel, backed by **Contentful** as CMS. All content (profile, jobs, skills, projects, schools, hobbies, languages) is fetched from Contentful at request time via server-side load functions.
+**SvelteKit 3 (Svelte 5) portfolio** deployed on Vercel, backed by **Contentful** as CMS. All content (profile, jobs, skills, projects, school projects, schools, hobbies, languages, legals) is fetched from Contentful at request time via server-side load functions.
 
 ### i18n / Routing
 
@@ -28,10 +34,10 @@ Routes are defined centrally in `src/lib/routing.ts` using the `RoutesEnum` enum
 
 ### Data Flow
 
-- `src/routes/+layout.server.ts` — root layout fetches `profile` and passes `lang` to all child routes
+- `src/routes/+layout.server.ts` — root layout fetches `profile` and the translations, and passes them with `lang` and `route` to all child routes
 - `src/lib/api/contentful-client.ts` — `ContentfulClient.getClient(fetch)` builds a client per call around the request's `fetch` (requires `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` env vars)
 - `src/lib/api/*/webservice.ts` — per-domain fetch functions called from `+page.server.ts` load functions
-- All API responses are transformed through `src/lib/api/utils.ts` helpers
+- `src/lib/api/utils.ts` — transforms shared by the webservices (`getPictureUrl`, `getTechno`)
 
 ### SSR state
 
@@ -54,16 +60,17 @@ TS/Svelte imports use Node subpath imports declared in `package.json` `imports`:
 
 Server-side variables must be declared in `src/env.ts` (`defineEnvVars`) and imported from `$app/env/private`.
 
-| Variable                  | Used in                                                                                 |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| `CONTENTFUL_SPACE_ID`     | Contentful client                                                                       |
-| `CONTENTFUL_ACCESS_TOKEN` | Contentful client                                                                       |
-| `MAIL_ACCESS_TOKEN`       | `src/routes/[lang]/contact/+page.server.ts`, `api/mail.js` (auth header)                |
-| `MAIL_ENDPOINT`           | `src/lib/services/mail.service.ts` (defaults to `/api/mail`)                            |
-| `MAILJET_APIKEY_PUBLIC`   | `api/mail.js`                                                                           |
-| `MAILJET_APIKEY_PRIVATE`  | `api/mail.js`                                                                           |
-| `MAILJET_SENDER_EMAIL`    | `api/mail.js`                                                                           |
-| `BYPASS_TOKEN`            | `src/lib/server/isr.ts` (ISR bypass/revalidation, ≥32 chars, static: rotate = redeploy) |
+| Variable                        | Used in                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| `CONTENTFUL_SPACE_ID`           | Contentful client                                                                       |
+| `CONTENTFUL_ACCESS_TOKEN`       | Contentful client                                                                       |
+| `MAIL_ACCESS_TOKEN`             | `src/routes/[lang]/contact/+page.server.ts`, `api/mail.js` (auth header)                |
+| `MAIL_ENDPOINT`                 | `src/lib/services/mail.service.ts` (defaults to `/api/mail`)                            |
+| `MAILJET_APIKEY_PUBLIC`         | `api/mail.js`                                                                           |
+| `MAILJET_APIKEY_PRIVATE`        | `api/mail.js`                                                                           |
+| `MAILJET_SENDER_EMAIL`          | `api/mail.js`                                                                           |
+| `BYPASS_TOKEN`                  | `src/lib/server/isr.ts` (ISR bypass/revalidation, ≥32 chars, static: rotate = redeploy) |
+| `VERCEL_ENV`, `VITE_VERCEL_ENV` | `src/hooks.server.ts` (Umami script only when `production`)                             |
 
 ### Caching (ISR)
 
@@ -73,7 +80,7 @@ Pages under `[lang]` use Vercel ISR (1 h expiration) via `config` in `src/routes
 
 1. Create the route under `src/routes/[lang]/your-route/`
 2. Add the route key to `RoutesEnum` in `src/lib/routing.ts`
-3. Add the path to `Routes` in `src/lib/routing.ts`
+3. Add the path to `Routes` in `src/lib/routing.ts`, to `SEORoutes` if it must be indexed (robots, sitemap, llms.txt), and to `MainRoutes` if it belongs in the main nav
 4. Add translation loaders for both `fr_FR` and `en_GB` in `src/translations/index.ts`
 5. Add translation JSON files in `src/translations/fr/` and `src/translations/en/`
 
