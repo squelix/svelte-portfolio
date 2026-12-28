@@ -1,0 +1,30 @@
+.underline-link {
+	position: relative;
+	font-style: unset;
+	text-decoration: none;
+
+	&::after {
+		content: '';
+		transition: width calc(2 * var(--transition-duration)) var(--transition-easing);
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 0;
+		height: 0.125rem;
+		background-color: var(--accent-1);
+	}
+
+	&:hover,
+	&:focus {
+		color: var(--secondary-4);
+
+		&::after {
+			width: 100%;
+		}
+	}
+}
+
+.underline-link--selected::after {
+	transition-duration: 0.3s;
+	width: 100%;
+}

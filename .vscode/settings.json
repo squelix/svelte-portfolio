@@ -12,7 +12,7 @@
 	"eslint.validate": ["javascript", "svelte", "typescript"],
 
 	// Disable built-in validators and formatters (let extensions do it)
-	"scss.validate": true,
+	"css.validate": true,
 	"typescript.format.enable": false,
 	"json.format.enable": false,
 	"files.insertFinalNewline": false,
@@ -56,7 +56,7 @@
 		}
 	},
 
-	"[scss]": {
+	"[css]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode",
 		// Fix and organise imports on save
 		"editor.codeActionsOnSave": {

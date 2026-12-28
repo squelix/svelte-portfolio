@@ -29,9 +29,9 @@
 <li class={['item', { 'item--last': last, 'item--before-last': beforeLast }]}>
 	<a
 		class={[
-			'item__link',
+			'item__link underline-link',
 			{
-				'item__link--selected': isBaseRouteActive(page.url.pathname, {
+				'underline-link--selected': isBaseRouteActive(page.url.pathname, {
 					lang: i18n.locale!,
 					route: link
 				})
@@ -45,47 +45,35 @@
 	</a>
 </li>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/link' as link;
+<style>
+	.item__link {
+		display: block;
+		padding: 1.0625rem;
+		border-bottom: 1px solid var(--lines);
+		color: var(--secondary-4);
+		transition: color var(--transition-duration) var(--transition-easing);
 
-	.item {
-		&__link {
-			display: block;
-			padding: 1.0625rem;
-			border-bottom: 1px solid var(--lines);
-			color: var(--secondary-4);
+		&:focus {
+			outline-offset: -10px;
+		}
+	}
 
-			@include link.link(var(--accent-1), 0, var(--secondary-4));
-
-			&--selected {
-				@include link.linkSelected(var(--accent-1), 0, var(--secondary-4));
-			}
-
-			&:focus {
-				outline-offset: -10px;
-			}
+	@media (width >= 1181px) {
+		.item__link {
+			border-bottom: none;
+			border-left: 1px solid var(--lines);
+			padding: calc(1.0625rem - 2px) 1.9375rem;
 		}
 
-		@include br.desktop {
-			&__link {
-				border-bottom: none;
-				border-left: 1px solid var(--lines);
-				padding: calc(1.0625rem - 2px) 1.9375rem;
-			}
+		.item--before-last .item__link {
+			border-right: 1px solid var(--lines);
+		}
 
-			&--before-last & {
-				&__link {
-					border-right: 1px solid var(--lines);
-				}
-			}
+		.item--last {
+			margin-left: auto;
 
-			&--last {
-				margin-left: auto;
-
-				.item__link {
-					padding: calc(1.0625rem - 2px) 1.375rem;
-				}
+			.item__link {
+				padding: calc(1.0625rem - 2px) 1.375rem;
 			}
 		}
 	}

@@ -27,7 +27,7 @@
 	<Icon data={icon} />
 </span>
 
-<style lang="scss">
+<style>
 	.techno-icon {
 		--red: var(--accent-3);
 		--blue: var(--secondary-3);
@@ -43,29 +43,29 @@
 		position: absolute;
 		top: 17px;
 		right: 17px;
+	}
 
-		&--red {
-			background-color: var(--red);
-		}
+	.techno-icon--red {
+		background-color: var(--red);
+	}
 
-		&--blue {
-			background-color: var(--blue);
-		}
+	.techno-icon--blue {
+		background-color: var(--blue);
+	}
 
-		&--orange {
-			background-color: var(--orange);
-		}
+	.techno-icon--orange {
+		background-color: var(--orange);
+	}
 
-		&--pink {
-			background-color: var(--pink);
-		}
+	.techno-icon--pink {
+		background-color: var(--pink);
+	}
 
-		&--green {
-			background-color: var(--green);
-		}
+	.techno-icon--green {
+		background-color: var(--green);
+	}
 
-		&--dark-green {
-			background-color: var(--dark-green);
-		}
+	.techno-icon--dark-green {
+		background-color: var(--dark-green);
 	}
 </style>

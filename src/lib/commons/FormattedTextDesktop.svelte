@@ -45,7 +45,7 @@
 <span class="count-line"></span>
 <span>&nbsp;*/</span>
 
-<style lang="scss">
+<style>
 	span {
 		display: block;
 

@@ -4,7 +4,7 @@
 	import 'sanitize.css/forms.css';
 	import 'sanitize.css/reduce-motion.css';
 	import 'sanitize.css/typography.css';
-	import '../styles/app.scss';
+	import '../styles/app.css';
 
 	import { page } from '$app/state';
 	import Footer from '#lib/commons/Footer.svelte';
@@ -94,9 +94,7 @@
 
 <Footer profile={data.profile} />
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.main {
 		background-color: var(--primary-2);
 		border: 1px solid var(--lines);
@@ -105,20 +103,9 @@
 		min-height: calc(100vh - (var(--mobile-main-padding) * 2) - var(--nav-height));
 		padding-bottom: calc(3.0625rem + 3rem);
 
-		&--home {
-			background: var(--primary-2) url('/svg/bg-blur-mobile.svg') no-repeat;
-			background-size: cover;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			min-height: auto;
 			height: calc(100vh - (var(--desktop-main-padding) * 2) - var(--nav-height));
-
-			&--home {
-				background: var(--primary-2) url('/svg/bg-blur-desktop.svg') no-repeat;
-				background-position: 82% center;
-				background-size: 780px;
-			}
 
 			&:not(.main--home) {
 				display: grid;
@@ -126,6 +113,19 @@
 				grid-template-rows: 40px minmax(0, 1fr);
 				padding-bottom: 3rem;
 			}
+		}
+	}
+
+	.main--home {
+		background: var(--primary-2) url('/svg/bg-blur-mobile.svg') no-repeat;
+		background-size: cover;
+	}
+
+	@media (width >= 1181px) {
+		.main--home {
+			background: var(--primary-2) url('/svg/bg-blur-desktop.svg') no-repeat;
+			background-position: 82% center;
+			background-size: 780px;
 		}
 	}
 </style>

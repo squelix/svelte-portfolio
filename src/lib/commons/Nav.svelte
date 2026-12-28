@@ -73,70 +73,70 @@
 	</ul>
 </nav>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.nav {
-		&__links {
-			position: absolute;
-			margin: 0;
-			overflow: hidden;
-			height: 0;
-			top: 55px;
-			left: -1px;
-			right: -1px;
-			opacity: 0;
-			background-color: var(--primary-2);
-			border-radius: 0 0 var(--border-radius) var(--border-radius);
-			border: 1px solid var(--lines);
-			box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
-			transition:
-				height var(--transition-duration) var(--transition-easing),
-				opacity var(--transition-duration) var(--transition-easing);
-			z-index: 10;
-
-			&--visible {
-				opacity: 1;
-				height: calc(100vh - (var(--mobile-main-padding) * 2) - var(--nav-height));
-			}
-		}
-
-		&__credit {
-			position: absolute;
-			min-height: 59px;
-			bottom: 0;
-			display: flex;
-			gap: 0.625rem;
-			left: 0;
-			right: 0;
-			align-items: center;
-			padding: 1.0625rem;
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			flex: 1;
+		}
+	}
 
-			&__btn {
-				display: none;
-			}
+	.nav__links {
+		position: absolute;
+		margin: 0;
+		overflow: hidden;
+		height: 0;
+		top: 55px;
+		left: -1px;
+		right: -1px;
+		opacity: 0;
+		background-color: var(--primary-2);
+		border-radius: 0 0 var(--border-radius) var(--border-radius);
+		border: 1px solid var(--lines);
+		box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+		transition:
+			height var(--transition-duration) var(--transition-easing),
+			opacity var(--transition-duration) var(--transition-easing);
+		z-index: 10;
+	}
 
-			&__links {
-				position: relative;
-				height: auto;
-				z-index: 0;
-				opacity: 1;
-				inset: auto;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				border-radius: 0;
-				border: none;
-				box-shadow: none;
-			}
+	.nav__links--visible {
+		opacity: 1;
+		height: calc(100vh - (var(--mobile-main-padding) * 2) - var(--nav-height));
+	}
 
-			&__credit {
-				display: none;
-			}
+	.nav__credit {
+		position: absolute;
+		min-height: 59px;
+		bottom: 0;
+		display: flex;
+		gap: 0.625rem;
+		left: 0;
+		right: 0;
+		align-items: center;
+		padding: 1.0625rem;
+	}
+
+	@media (width >= 1181px) {
+		.nav__btn {
+			display: none;
+		}
+
+		.nav__links {
+			position: relative;
+			height: auto;
+			z-index: 0;
+			opacity: 1;
+			inset: auto;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 0;
+			border: none;
+			box-shadow: none;
+		}
+
+		.nav__credit {
+			display: none;
 		}
 	}
 </style>

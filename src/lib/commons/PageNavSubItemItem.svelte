@@ -23,12 +23,15 @@
 	{#if item.link}
 		<a
 			class={[
-				'page-nav-sub-item-item__link',
+				'page-nav-sub-item-item__link underline-link',
 				{
-					'page-nav-sub-item-item__link--active': isRouteActive(page.url.pathname, {
-						route: item.link,
-						lang: i18n.locale!
-					})
+					'page-nav-sub-item-item__link--active underline-link--selected': isRouteActive(
+						page.url.pathname,
+						{
+							route: item.link,
+							lang: i18n.locale!
+						}
+					)
 				}
 			]}
 			href={getRoute(i18n.locale!, item.link)}
@@ -52,7 +55,7 @@
 		</a>
 	{:else if item.href}
 		<a
-			class="page-nav-sub-item-item__link"
+			class="page-nav-sub-item-item__link underline-link"
 			href={item.href}
 			aria-label={item.ariaLabel?.key
 				? item.ariaLabel.params
@@ -84,35 +87,25 @@
 	{/if}
 </li>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/link' as link;
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	.page-nav-sub-item-item {
-		@include font.fontWeight(400);
+		font-variation-settings: 'wght' 400;
+		font-size: 1rem;
+		line-height: 1.3125;
+	}
 
-		& {
-			font-size: 1rem;
-			line-height: 1.3125;
-		}
+	.page-nav-sub-item-item__link {
+		transition: color var(--transition-duration) var(--transition-easing);
+	}
 
-		&__link {
-			@include link.link(var(--accent-1), 0, var(--secondary-4));
+	.page-nav-sub-item-item__link--active {
+		color: var(--secondary-4);
+	}
 
-			&--active {
-				@include link.linkSelected(var(--accent-1), 0, var(--secondary-4));
-
-				& {
-					color: var(--secondary-4);
-				}
-			}
-
-			&__icon {
-				display: inline-flex;
-				width: 1.0137rem;
-				height: 0.9125rem;
-				color: #81a1c1;
-			}
-		}
+	.page-nav-sub-item-item__link__icon {
+		display: inline-flex;
+		width: 1.0137rem;
+		height: 0.9125rem;
+		color: #81a1c1;
 	}
 </style>

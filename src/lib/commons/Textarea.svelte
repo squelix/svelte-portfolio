@@ -9,20 +9,8 @@
 	let { label, value = $bindable(), ...rest }: Props = $props();
 </script>
 
-<label>
+<label class="field-label">
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html `${label}&nbsp;:`}
-	<textarea {...rest} bind:value></textarea>
+	<textarea {...rest} class="field-input" bind:value></textarea>
 </label>
-
-<style lang="scss">
-	@use '$styles/lib/mixins/input' as input;
-
-	label {
-		@include input.label;
-	}
-
-	textarea {
-		@include input.input;
-	}
-</style>

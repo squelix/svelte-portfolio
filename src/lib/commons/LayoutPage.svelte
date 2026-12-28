@@ -10,17 +10,14 @@
 	{@render children?.()}
 </section>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.page-content {
 		grid-row: 2;
 		grid-column: 2 / 4;
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			overflow: auto;
 			scrollbar-color: var(--secondary-1) var(--primary-2);
-			scrollbar-width: 10px;
 			padding-bottom: 48px;
 
 			&::-webkit-scrollbar {

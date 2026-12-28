@@ -13,28 +13,22 @@
 	let { ariaLabel, items, selectedItems, updateSelectedFilter }: Props = $props();
 </script>
 
-<nav class="page-nav-filter" aria-label={ariaLabel}>
-	<ul class="page-nav-filter__list">
+<nav class="page-nav page-nav-filter" aria-label={ariaLabel}>
+	<ul class="page-nav__list page-nav-filter__list">
 		{#each items as item (item.id)}
 			<PageNavFilterItem {updateSelectedFilter} {item} {selectedItems} />
 		{/each}
 	</ul>
 </nav>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/page-nav' as nav;
-
+<style>
 	.page-nav-filter {
-		@include nav.page-nav;
+		height: 100%;
+		overflow: hidden;
+	}
 
-		& {
-			height: 100%;
-			overflow: hidden;
-		}
-
-		&__list {
-			height: 100%;
-			overflow: hidden;
-		}
+	.page-nav-filter__list {
+		height: 100%;
+		overflow: hidden;
 	}
 </style>

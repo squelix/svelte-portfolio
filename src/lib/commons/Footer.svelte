@@ -100,165 +100,161 @@
 	</ul>
 </footer>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	.footer {
-		@include font.fontWeight(400);
+		font-variation-settings: 'wght' 400;
+		position: absolute;
+		bottom: var(--mobile-main-padding);
+		left: var(--mobile-main-padding);
+		right: var(--mobile-main-padding);
+		background-color: var(--primary-2);
+		font-size: 1rem;
+		line-height: 1.5;
+		color: var(--secondary-1);
+		height: 3.0625rem;
+		border-top: 1px solid var(--lines);
+		display: grid;
+		align-items: center;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 
-		& {
-			position: absolute;
-			bottom: var(--mobile-main-padding);
-			left: var(--mobile-main-padding);
-			right: var(--mobile-main-padding);
-			background-color: var(--primary-2);
-			font-size: 1rem;
-			line-height: 1.5;
-			color: var(--secondary-1);
-			height: 3.0625rem;
-			border-top: 1px solid var(--lines);
-			display: grid;
-			align-items: center;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		&__text {
-			padding: 0.8125rem 0 0.9375rem 1.125rem;
-			grid-column: 1;
-		}
-
-		&__socials {
-			display: grid;
-			place-items: center;
-			align-self: baseline;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			grid-column: 2;
-
-			&__item {
-				width: 100%;
-				align-self: baseline;
-				padding: 0.75rem 0.875rem;
-				border-left: 1px solid var(--lines);
-
-				&__link {
-					display: block;
-					width: 1.5rem;
-					height: 1.5rem;
-					margin: auto;
-					transition: color var(--transition-duration) var(--transition-easing);
-
-					&__text {
-						display: none;
-					}
-
-					&:not(.footer__credit__item):hover {
-						color: var(--secondary-4);
-					}
-				}
-			}
-		}
-
-		&__credit {
-			display: none;
-
-			&__item {
-				gap: 0.625rem;
-
-				&__link {
-					transition: color var(--transition-duration) var(--transition-easing);
-
-					&:hover {
-						color: var(--secondary-4);
-					}
-				}
-			}
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			bottom: calc(var(--desktop-main-padding) - 0.0625rem);
 			left: calc(var(--desktop-main-padding) + 0.0625rem);
 			right: calc(var(--desktop-main-padding) + 0.0625rem);
 			grid-template-columns: 9.375rem minmax(0, 1fr);
 			border-radius: 0 0 var(--border-radius) var(--border-radius);
 			border-bottom: 1px solid var(--lines);
+		}
 
-			&__socials {
-				grid-template-columns: repeat(auto-fit, minmax(0, 3.0625rem));
+		@media (1181px <= width <= 1280px) {
+			left: calc(var(--desktop-main-padding) - 3.4375rem + 0.0625rem);
+			right: calc(var(--desktop-main-padding) - 3.4375rem + 0.0625rem);
+		}
+	}
 
-				&__item {
-					align-self: auto;
+	.footer__text {
+		padding: 0.8125rem 0 0.9375rem 1.125rem;
+		grid-column: 1;
+	}
 
-					&__link {
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						width: fit-content;
+	.footer__socials {
+		display: grid;
+		place-items: center;
+		align-self: baseline;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-column: 2;
+	}
 
-						&__text {
-							display: inline-flex;
-							margin-right: 0.3125rem;
-						}
-					}
+	.footer__socials__item {
+		width: 100%;
+		align-self: baseline;
+		padding: 0.75rem 0.875rem;
+		border-left: 1px solid var(--lines);
+	}
 
-					&:nth-child(1) {
-						grid-column: 1;
-					}
+	.footer__socials__item__link {
+		display: block;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin: auto;
+		transition: color var(--transition-duration) var(--transition-easing);
 
-					&:nth-child(2) {
-						grid-column: 2;
-					}
+		&:not(.footer__credit__item):hover {
+			color: var(--secondary-4);
+		}
+	}
 
-					&:nth-child(3) {
-						grid-row: 1;
-						grid-column: -1;
-						width: calc(100% - 137px);
-						justify-self: baseline;
-						z-index: 1;
-					}
+	.footer__socials__item__link__text {
+		display: none;
+	}
 
-					&:nth-child(4) {
-						grid-row: 1;
-						grid-column-start: -1;
-						position: relative;
+	.footer__credit {
+		display: none;
+	}
 
-						&::after {
-							content: '';
-							position: absolute;
-							width: 0.125rem;
-							background-color: var(--lines);
-							top: 0;
-							bottom: 0;
-							right: 8.4375rem;
-						}
+	.footer__credit__item {
+		gap: 0.625rem;
+	}
 
-						.footer__socials__item__link {
-							margin-right: 0;
-						}
-					}
-				}
+	.footer__credit__item__link {
+		transition: color var(--transition-duration) var(--transition-easing);
+
+		&:hover {
+			color: var(--secondary-4);
+		}
+	}
+
+	@media (width >= 1181px) {
+		.footer__socials {
+			grid-template-columns: repeat(auto-fit, minmax(0, 3.0625rem));
+		}
+
+		.footer__socials__item__link {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: fit-content;
+		}
+
+		.footer__socials__item {
+			align-self: auto;
+
+			&:nth-child(1) {
+				grid-column: 1;
 			}
 
-			&__credit {
-				display: list-item;
+			&:nth-child(2) {
+				grid-column: 2;
+			}
 
-				&__item {
-					gap: 0.625rem;
+			&:nth-child(3) {
+				grid-row: 1;
+				grid-column: -1;
+				width: calc(100% - 137px);
+				justify-self: baseline;
+				z-index: 1;
+			}
 
-					&__link {
-						transition: color var(--transition-duration) var(--transition-easing);
+			&:nth-child(4) {
+				grid-row: 1;
+				grid-column-start: -1;
+				position: relative;
 
-						&:hover {
-							color: var(--secondary-4);
-						}
-					}
+				&::after {
+					content: '';
+					position: absolute;
+					width: 0.125rem;
+					background-color: var(--lines);
+					top: 0;
+					bottom: 0;
+					right: 8.4375rem;
+				}
+
+				.footer__socials__item__link {
+					margin-right: 0;
 				}
 			}
 		}
 
-		@media (1181px <=width <= 1280px) {
-			left: calc(var(--desktop-main-padding) - 3.4375rem + 0.0625rem);
-			right: calc(var(--desktop-main-padding) - 3.4375rem + 0.0625rem);
+		.footer__socials__item__link__text {
+			display: inline-flex;
+			margin-right: 0.3125rem;
+		}
+
+		.footer__credit {
+			display: list-item;
+		}
+
+		.footer__credit__item {
+			gap: 0.625rem;
+		}
+
+		.footer__credit__item__link {
+			transition: color var(--transition-duration) var(--transition-easing);
+
+			&:hover {
+				color: var(--secondary-4);
+			}
 		}
 	}
 </style>

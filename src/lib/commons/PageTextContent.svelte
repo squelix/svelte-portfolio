@@ -23,33 +23,29 @@
 	</div>
 {/if}
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.content {
 		color: var(--secondary-1);
 		padding: 1.0625rem;
 		grid-column: 2 / 4;
 
-		&__text {
-			&--mobile {
-				white-space: pre-line;
-			}
-		}
-
-		@include br.desktop {
+		@media (width >= 1181px) {
 			overflow-y: auto;
 			padding: 1.0625rem 2.375rem;
+		}
+	}
 
-			&__text {
-				&--desktop {
-					margin: 0;
-					counter-reset: line;
-					display: grid;
-					column-gap: 2.5rem;
-					grid-template-columns: fit-content(100%) minmax(0, 1fr);
-				}
-			}
+	.content__text--mobile {
+		white-space: pre-line;
+	}
+
+	@media (width >= 1181px) {
+		.content__text--desktop {
+			margin: 0;
+			counter-reset: line;
+			display: grid;
+			column-gap: 2.5rem;
+			grid-template-columns: fit-content(100%) minmax(0, 1fr);
 		}
 	}
 </style>

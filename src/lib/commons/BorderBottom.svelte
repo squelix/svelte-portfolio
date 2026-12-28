@@ -1,12 +1,10 @@
 <span class="border-bottom"></span>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-
+<style>
 	.border-bottom {
 		display: none;
 
-		@include br.desktop {
+		@media (width >= 1181px) {
 			display: block;
 			grid-column: 2 / 4;
 			grid-row: 1;

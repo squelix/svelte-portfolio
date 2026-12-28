@@ -26,10 +26,7 @@
 	</span>
 </label>
 
-<style lang="scss">
-	@use '$styles/lib/mixins/breakpoints' as br;
-	@use '$styles/lib/mixins/font' as font;
-
+<style>
 	input {
 		--size: 18px;
 

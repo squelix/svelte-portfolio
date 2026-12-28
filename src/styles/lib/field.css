@@ -1,16 +1,11 @@
-@use '$styles/lib/mixins/font' as font;
-
-@mixin label {
-	@include font.fontWeight(450);
-
-	& {
-		font-size: 1rem;
-		line-height: 1.3125;
-		color: var(--secondary-1);
-	}
+.field-label {
+	font-variation-settings: 'wght' 450;
+	font-size: 1rem;
+	line-height: 1.3125;
+	color: var(--secondary-1);
 }
 
-@mixin input {
+.field-input {
 	display: block;
 	width: 100%;
 	background-color: var(--primary-3);
