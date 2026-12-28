@@ -19,7 +19,7 @@ No test suite is configured in this project. CI (`.github/workflows/main.yml`) r
 ## Dependencies
 
 - Never install with `--force` or `--legacy-peer-deps`: a peer conflict must fail, locally and in CI.
-- `typescript` stays on 6.x (`typescript-eslint` and `svelte-preprocess` reject 7). Check their peer ranges before bumping.
+- `typescript` stays on 6.x (`typescript-eslint` rejects 7). Check its peer range before bumping.
 - `overrides` in `package.json` are pinned, so `npm update` never moves them: review them on each dependency update. `tar` (under `@mapbox/node-pre-gyp`) and `domutils` (under `htmlparser2`) fix vulnerabilities; drop them once the parent packages accept the fixed majors.
 
 ## Architecture

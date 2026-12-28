@@ -3,7 +3,7 @@
 	"private": true,
 	"version": "1.13.2",
 	"license": "MIT",
-	"description": "A Svelte portfolio application with a Strapi backend",
+	"description": "A Svelte portfolio application with a Contentful backend",
 	"author": {
 		"name": "Mickaël Depardon",
 		"email": "contact@mickael-depardon.com",
@@ -52,7 +52,6 @@
 		"stylelint-config-standard": "^41.1.0",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",
-		"svelte-preprocess": "^6.0.6",
 		"sveltekit-i18n": "^3.8.1",
 		"ts-node": "^10.9.2",
 		"tslib": "^2.9.1",
@@ -84,7 +83,6 @@
 		}
 	},
 	"allowScripts": {
-		"svelte-preprocess@6.0.6": true,
 		"@parcel/watcher@2.6.0": true,
 		"fsevents@2.3.3": true
 	},
